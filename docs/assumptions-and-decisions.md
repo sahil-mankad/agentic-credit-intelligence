@@ -25,6 +25,17 @@ model, reranker, or future hosted adapter must not require changes to LangGraph 
 rules. Embedding dimension is validated as configuration because changing it requires rebuilding
 the Qdrant collection.
 
+## AD-004 — M2 local RAG baseline
+
+M2 uses native PyMuPDF text extraction, page-bounded chunking, local BM25, and an in-memory
+dense-index implementation behind a replaceable vector-store boundary. Tests use deterministic
+keyword embeddings so CI does not download model weights or require a running Qdrant service.
+Production wiring can replace the dense index with Qdrant without changing chunk provenance,
+retrieval fusion, reranking, or citation verification contracts.
+
+Low-text and empty pages are flagged for later visual/OCR review; they are not interpreted by an
+LLM in the MVP baseline.
+
 ## Open decisions
 
 - Final model and embedding choices after local latency/quality measurements.

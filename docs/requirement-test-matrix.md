@@ -1,0 +1,26 @@
+# Requirement-to-test traceability matrix
+
+This matrix preserves the requirement IDs from the technical specification. Rows are extended as
+milestones implement additional behavior.
+
+| Requirement | Test coverage | Current status |
+|---|---|---|
+| FR-01 | `tests/unit/test_generator.py`, domain schema validation | M1 complete |
+| FR-02 | `tests/unit/test_generator.py::test_same_seed_produces_same_fixture_manifest_and_values` | M1 complete |
+| FR-03 | `tests/unit/test_finance.py` ratio and covenant boundary tests | M1 complete |
+| FR-04 | `tests/unit/test_finance.py::test_missing_covenant_metric_is_unknown_and_risk_abstains` | M1 complete |
+| FR-05 | Planned workflow tests | Pending M3 |
+| FR-06 | Planned checkpoint tests | Pending M3 |
+| FR-07 | `tests/unit/test_rag.py::test_extraction_preserves_pages_and_chunk_provenance` | M2 complete |
+| FR-08 | `tests/unit/test_rag.py::test_hybrid_retrieval_is_borrower_scoped` and citation tests | M2 baseline complete |
+| FR-09 | Planned model-routing tests | Pending M3 |
+| FR-10 | Provider protocol conformance tests | Pending M3 |
+| FR-11 | MCP protocol integration tests | Pending M3 |
+| FR-12 | Review authorization/idempotency tests | Pending M4 |
+| FR-13 | Citation and report completeness tests | M2 citation baseline complete |
+| FR-14 | Audit and trace tests | Pending M3/M5 |
+| FR-15 | Streamlit smoke tests | Pending M4 |
+| FR-16 | FastAPI contract tests | Pending M4 |
+| FR-17 | Golden/adversarial evaluation tests | Pending M5 |
+| FR-18 | Docker bootstrap tests | Pending M6 |
+| AF-01 | Visual extraction benchmark | Deferred |
