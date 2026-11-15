@@ -1,0 +1,34 @@
+# Assumptions and decisions
+
+## AD-001 — Python runtime
+
+The project targets Python 3.12.x (`>=3.12,<3.13`) because this is the explicit runtime
+requirement in `AGENTS.md`. The Python 3.14 mention in `setup.md` is treated as a documentation
+conflict and is not used for implementation.
+
+## AD-002 — Lightweight local models
+
+The default light Ollama profile is `llama3.2:1b`, and the default stronger profile is
+`qwen2.5:1.5b-instruct`. These are starting defaults for personal-computer use, not quality
+claims or benchmark results. Model identifiers are exposed through typed settings and
+`configs/model_profiles.yaml`.
+
+The default embedding provider is FastEmbed with `BAAI/bge-small-en-v1.5` at 384 dimensions.
+FastEmbed uses quantized ONNX inference on CPU and avoids pulling the full PyTorch/CUDA stack.
+The initial reranker is a lexical baseline to avoid adding another model download. These choices
+must be benchmarked on the target machine before release claims are made.
+
+## AD-003 — Provider substitution
+
+Workflow and domain modules depend on provider protocols. Changing an Ollama model, embedding
+model, reranker, or future hosted adapter must not require changes to LangGraph nodes or financial
+rules. Embedding dimension is validated as configuration because changing it requires rebuilding
+the Qdrant collection.
+
+## Open decisions
+
+- Final model and embedding choices after local latency/quality measurements.
+- Exact MCP SDK transport and tested version.
+- Repository license.
+- Risk-band thresholds and contractual covenant formulas.
+- Checkpoint persistence implementation.

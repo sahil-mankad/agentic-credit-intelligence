@@ -1,0 +1,22 @@
+# Lightweight defaults for a personal computer. Change identifiers here or through .env;
+# orchestration code must not contain model-specific names.
+profiles:
+  light:
+    provider: ollama
+    model: llama3.2:1b
+    purpose: simple classification, query rewriting, and short explanations
+    max_tokens: 256
+  strong:
+    provider: ollama
+    model: qwen2.5:1.5b-instruct
+    purpose: structured investigation synthesis and report drafting
+    max_tokens: 512
+
+embeddings:
+  provider: fastembed
+  model: BAAI/bge-small-en-v1.5
+  dimension: 384
+
+reranker:
+  provider: lexical
+  name: lexical-baseline
