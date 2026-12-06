@@ -36,6 +36,13 @@ retrieval fusion, reranking, or citation verification contracts.
 Low-text and empty pages are flagged for later visual/OCR review; they are not interpreted by an
 LLM in the MVP baseline.
 
+## AD-005 — M3 workflow and MCP baseline
+
+The M3 workflow uses a LangGraph `MemorySaver` checkpoint store for local resumability. The MCP
+financial service runs as a separate stdio process, advertises `get_financial_history`, validates
+allowlisted metrics and date ranges, and returns borrower-scoped records. MCP transient failures
+have a bounded retry budget; validation and authorization failures are not retried.
+
 ## Open decisions
 
 - Final model and embedding choices after local latency/quality measurements.

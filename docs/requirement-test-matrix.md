@@ -9,13 +9,13 @@ milestones implement additional behavior.
 | FR-02 | `tests/unit/test_generator.py::test_same_seed_produces_same_fixture_manifest_and_values` | M1 complete |
 | FR-03 | `tests/unit/test_finance.py` ratio and covenant boundary tests | M1 complete |
 | FR-04 | `tests/unit/test_finance.py::test_missing_covenant_metric_is_unknown_and_risk_abstains` | M1 complete |
-| FR-05 | Planned workflow tests | Pending M3 |
-| FR-06 | Planned checkpoint tests | Pending M3 |
+| FR-05 | `tests/integration/test_mcp_and_graph.py::test_graph_runs_deterministic_analysis_and_mcp` | M3 complete |
+| FR-06 | LangGraph thread ID and `MemorySaver` workflow state | M3 baseline complete |
 | FR-07 | `tests/unit/test_rag.py::test_extraction_preserves_pages_and_chunk_provenance` | M2 complete |
 | FR-08 | `tests/unit/test_rag.py::test_hybrid_retrieval_is_borrower_scoped` and citation tests | M2 baseline complete |
-| FR-09 | Planned model-routing tests | Pending M3 |
-| FR-10 | Provider protocol conformance tests | Pending M3 |
-| FR-11 | MCP protocol integration tests | Pending M3 |
+| FR-09 | `tests/integration/test_mcp_and_graph.py::test_router_bypasses_models_for_finance` | M3 complete |
+| FR-10 | Configurable `OllamaChatProvider` adapter and routing tests | M3 baseline complete |
+| FR-11 | `tests/integration/test_mcp_and_graph.py::test_mcp_protocol_discovers_and_invokes_financial_history` | M3 complete |
 | FR-12 | Review authorization/idempotency tests | Pending M4 |
 | FR-13 | Citation and report completeness tests | M2 citation baseline complete |
 | FR-14 | Audit and trace tests | Pending M3/M5 |
