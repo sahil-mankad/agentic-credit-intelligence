@@ -16,11 +16,11 @@ milestones implement additional behavior.
 | FR-09 | `tests/integration/test_mcp_and_graph.py::test_router_bypasses_models_for_finance` | M3 complete |
 | FR-10 | Configurable `OllamaChatProvider` adapter and routing tests | M3 baseline complete |
 | FR-11 | `tests/integration/test_mcp_and_graph.py::test_mcp_protocol_discovers_and_invokes_financial_history` | M3 complete |
-| FR-12 | Review authorization/idempotency tests | Pending M4 |
-| FR-13 | Citation and report completeness tests | M2 citation baseline complete |
+| FR-12 | `tests/integration/test_api.py::test_investigation_to_human_review_journey` | M4 baseline complete |
+| FR-13 | API findings/report DTOs plus citation tests | M4 baseline complete |
 | FR-14 | Audit and trace tests | Pending M3/M5 |
-| FR-15 | Streamlit smoke tests | Pending M4 |
-| FR-16 | FastAPI contract tests | Pending M4 |
+| FR-15 | `apps/ui/streamlit_app.py` polling journey | M4 baseline complete |
+| FR-16 | `tests/integration/test_api.py` versioned endpoint tests | M4 baseline complete |
 | FR-17 | Golden/adversarial evaluation tests | Pending M5 |
 | FR-18 | Docker bootstrap tests | Pending M6 |
 | AF-01 | Visual extraction benchmark | Deferred |

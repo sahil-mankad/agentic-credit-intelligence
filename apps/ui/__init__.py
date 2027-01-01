@@ -1,0 +1,1 @@
+"""Streamlit analyst interface package."""

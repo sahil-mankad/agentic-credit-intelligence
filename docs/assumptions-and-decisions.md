@@ -43,6 +43,14 @@ financial service runs as a separate stdio process, advertises `get_financial_hi
 allowlisted metrics and date ranges, and returns borrower-scoped records. MCP transient failures
 have a bounded retry budget; validation and authorization failures are not retried.
 
+## AD-006 — M4 API/UI persistence boundary
+
+M4 uses an injectable in-memory application service so the FastAPI contracts and Streamlit review
+journey can be tested without Docker or PostgreSQL. The service preserves the repository-facing
+operations needed by later persistence adapters: run lookup, report lookup, borrower history,
+idempotency, optimistic version checks, and append-like review events. This storage is not suitable
+for production or multi-process deployment and must be replaced before release.
+
 ## Open decisions
 
 - Final model and embedding choices after local latency/quality measurements.
