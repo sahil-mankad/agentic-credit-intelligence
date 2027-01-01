@@ -51,6 +51,13 @@ operations needed by later persistence adapters: run lookup, report lookup, borr
 idempotency, optimistic version checks, and append-like review events. This storage is not suitable
 for production or multi-process deployment and must be replaced before release.
 
+## AD-007 — M5 evaluation and audit baseline
+
+M5 uses a deterministic golden-case runner and does not claim LLM quality, retrieval recall, cost,
+or latency metrics until those measurements are executed against a labeled corpus and selected
+hardware. Audit events are redacted and hash-chained in memory for the prototype; durable append-
+only storage and tamper monitoring remain deployment work.
+
 ## Open decisions
 
 - Final model and embedding choices after local latency/quality measurements.

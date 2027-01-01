@@ -10,6 +10,7 @@ from src.agents.routing import ModelRouter
 from src.config.settings import Settings
 from src.data_gen.generator import generate_dataset
 from src.domain.models import FinancialStatement
+from src.observability.audit import AuditLog
 
 
 @dataclass
@@ -43,6 +44,7 @@ class InMemoryCreditService:
         self.runs: dict[str, RunRecord] = {}
         self.reports: dict[str, StoredReport] = {}
         self.idempotency: dict[str, str] = {}
+        self.audit_log = AuditLog()
         self._graph = InvestigationGraph(
             self.dataset.statements,
             self.dataset.covenants,
@@ -82,6 +84,12 @@ class InMemoryCreditService:
         record = RunRecord(run_id=f"run-{uuid4().hex[:12]}", borrower_id=borrower_id, period=period)
         self.runs[record.run_id] = record
         self.idempotency[idempotency_key] = record.run_id
+        self.audit_log.append(
+            "investigation_created",
+            {"idempotency_key": idempotency_key},
+            run_id=record.run_id,
+            borrower_id=borrower_id,
+        )
         return record
 
     async def execute_run(self, run_id: str) -> None:
@@ -111,9 +119,21 @@ class InMemoryCreditService:
                         review_status="WAITING_REVIEW",
                     )
                 )
+            self.audit_log.append(
+                "investigation_completed",
+                {"status": record.status, "report_id": record.report_id},
+                run_id=record.run_id,
+                borrower_id=record.borrower_id,
+            )
         except (ConnectionError, TimeoutError, ValueError) as exc:
             record.status = "ESCALATED"
             record.error = str(exc)
+            self.audit_log.append(
+                "investigation_escalated",
+                {"error_type": type(exc).__name__},
+                run_id=record.run_id,
+                borrower_id=record.borrower_id,
+            )
 
     def _findings(self, record: RunRecord) -> list[FindingResponse]:
         results = record.state.get("covenant_results", [])
@@ -159,6 +179,12 @@ class InMemoryCreditService:
         stored.review_events[idempotency_key] = response
         stored.report = stored.report.model_copy(
             update={"version": response.version, "review_status": status}
+        )
+        self.audit_log.append(
+            "review_submitted",
+            {"action": action.value, "reason": reason},
+            run_id=stored.report.run_id,
+            borrower_id=stored.report.borrower_id,
         )
         return response
 
